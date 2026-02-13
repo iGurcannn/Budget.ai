@@ -8,6 +8,7 @@ import { Card as UICard, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ExtraItemModal } from "@/components/dashboard/ExtraItemModal";
 import { FoodAnalysisModal } from "@/components/dashboard/FoodAnalysisModal";
+import { ShoppingListModal } from "@/components/dashboard/ShoppingListModal";
 import { motion } from "framer-motion";
 import { supabase } from "@/lib/supabase";
 import { getProfile, getLatestMealPlan, UserProfile } from "@/lib/services/profile";
@@ -23,6 +24,7 @@ export default function DashboardPage() {
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isCameraOpen, setIsCameraOpen] = useState(false);
+    const [isShoppingListOpen, setIsShoppingListOpen] = useState(false);
 
     const today = new Date().toISOString().split('T')[0];
 
@@ -130,6 +132,9 @@ export default function DashboardPage() {
                 <div className="flex items-center gap-4">
                     <Button onClick={() => setIsCameraOpen(true)} variant="outline" className="hidden md:flex bg-secondary/10 hover:bg-secondary/20 border-primary/20 text-primary gap-2">
                         <Camera className="w-4 h-4" /> AI Camera
+                    </Button>
+                    <Button onClick={() => setIsShoppingListOpen(true)} variant="outline" className="bg-secondary/10 hover:bg-secondary/20 border-emerald-500/20 text-emerald-500 gap-2">
+                        🛒 List
                     </Button>
                     <Button onClick={() => setIsModalOpen(true)} className="bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg hover:shadow-pink-500/25 transition-all">
                         <Plus className="w-4 h-4 mr-2" /> Add Treat
@@ -296,6 +301,12 @@ export default function DashboardPage() {
                 isOpen={isCameraOpen}
                 onClose={() => setIsCameraOpen(false)}
                 onAdd={handleAddExtra}
+            />
+
+            <ShoppingListModal
+                isOpen={isShoppingListOpen}
+                onClose={() => setIsShoppingListOpen(false)}
+                meals={meals}
             />
         </div>
     );
