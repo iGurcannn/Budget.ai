@@ -71,7 +71,23 @@ export async function POST(req: Request) {
 
         return NextResponse.json(data);
     } catch (error) {
-        console.error("Food Analysis Error:", error);
+        if (String(error).includes("429") || String(error).includes("Quota")) {
+            console.warn("Quota exceeded, returning mock data.");
+            return NextResponse.json({
+                foodName: "Grilled Chicken Salad (Mock)",
+                calories: 450,
+                macros: { protein: 40, carbs: 12, fat: 20 },
+                ingredients: [
+                    { name: "Chicken Breast", calories: 200, amount: "150g" },
+                    { name: "Mixed Greens", calories: 20, amount: "2 cups" },
+                    { name: "Olive Oil", calories: 120, amount: "1 tbsp" },
+                    { name: "Tomatoes", calories: 30, amount: "1 medium" }
+                ],
+                healthScore: 9,
+                healthReason: "High protein, low carb, healthy fats. Excellent choice! (Mock Analysis)"
+            });
+        }
+
         return NextResponse.json(
             { error: `Analysis Error: ${error instanceof Error ? error.message : String(error)}` },
             { status: 500 }

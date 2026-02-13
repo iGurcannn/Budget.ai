@@ -130,7 +130,7 @@ export default function DashboardPage() {
                     <p className="text-muted-foreground text-lg">Your financial & fitness dashboard.</p>
                 </div>
                 <div className="flex items-center gap-4">
-                    <Button onClick={() => setIsCameraOpen(true)} variant="outline" className="hidden md:flex bg-secondary/10 hover:bg-secondary/20 border-primary/20 text-primary gap-2">
+                    <Button onClick={() => setIsCameraOpen(true)} variant="outline" className="flex bg-secondary/10 hover:bg-secondary/20 border-primary/20 text-primary gap-2">
                         <Camera className="w-4 h-4" /> AI Camera
                     </Button>
                     <Button onClick={() => setIsShoppingListOpen(true)} variant="outline" className="bg-secondary/10 hover:bg-secondary/20 border-emerald-500/20 text-emerald-500 gap-2">
