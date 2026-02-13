@@ -9,16 +9,16 @@ import { Button } from "@/components/ui/button";
 interface ShoppingListModalProps {
     isOpen: boolean;
     onClose: () => void;
-    meals: any[];
+    initialIngredients: string[];
 }
 
-export function ShoppingListModal({ isOpen, onClose, meals }: ShoppingListModalProps) {
+export function ShoppingListModal({ isOpen, onClose, initialIngredients }: ShoppingListModalProps) {
     const [loading, setLoading] = useState(false);
     const [listData, setListData] = useState<any>(null);
     const [checkedItems, setCheckedItems] = useState<Set<string>>(new Set());
 
     useEffect(() => {
-        if (isOpen && meals.length > 0 && !listData) {
+        if (isOpen && initialIngredients.length > 0 && !listData) {
             generateList();
         }
     }, [isOpen]);
@@ -26,15 +26,12 @@ export function ShoppingListModal({ isOpen, onClose, meals }: ShoppingListModalP
     const generateList = async () => {
         setLoading(true);
         try {
-            // Extract all items from meals
-            // Assuming meal structure has 'items' array of strings
-            const allIngredients = meals.flatMap(m => m.items || []); // Adjust key based on actual data
-
             const response = await fetch("/api/generate-shopping-list", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ ingredients: allIngredients }),
+                body: JSON.stringify({ ingredients: initialIngredients }),
             });
+
             const data = await response.json();
             setListData(data);
         } catch (error) {
@@ -131,8 +128,8 @@ export function ShoppingListModal({ isOpen, onClose, meals }: ShoppingListModalP
                                                             key={i}
                                                             onClick={() => toggleCheck(item.name)}
                                                             className={`flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${isChecked
-                                                                    ? "bg-secondary/5 border-transparent opacity-50"
-                                                                    : "bg-secondary/10 border-secondary/20 hover:border-emerald-500/30"
+                                                                ? "bg-secondary/5 border-transparent opacity-50"
+                                                                : "bg-secondary/10 border-secondary/20 hover:border-emerald-500/30"
                                                                 }`}
                                                         >
                                                             <div className="flex items-center gap-3">

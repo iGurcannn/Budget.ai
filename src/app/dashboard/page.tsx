@@ -306,7 +306,7 @@ export default function DashboardPage() {
             <ShoppingListModal
                 isOpen={isShoppingListOpen}
                 onClose={() => setIsShoppingListOpen(false)}
-                meals={meals}
+                initialIngredients={mealPlan?.shopping_list || meals.map((m: any) => m.food || m.name)}
             />
         </div>
     );
