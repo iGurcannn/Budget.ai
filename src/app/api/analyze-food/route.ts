@@ -28,7 +28,7 @@ export async function POST(req: Request) {
         const buffer = await file.arrayBuffer();
         const base64Image = Buffer.from(buffer).toString("base64");
 
-        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
         const prompt = `
         Analyze this food image and return a JSON object with the following structure:

@@ -17,6 +17,7 @@ interface FoodAnalysisModalProps {
 export function FoodAnalysisModal({ isOpen, onClose, onAdd }: FoodAnalysisModalProps) {
     const [analyzing, setAnalyzing] = useState(false);
     const [result, setResult] = useState<any>(null);
+    const [error, setError] = useState<string | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -37,6 +38,7 @@ export function FoodAnalysisModal({ isOpen, onClose, onAdd }: FoodAnalysisModalP
 
     const analyzeImage = async (file: File) => {
         setAnalyzing(true);
+        setError(null);
         const formData = new FormData();
         formData.append("image", file);
 
@@ -46,11 +48,12 @@ export function FoodAnalysisModal({ isOpen, onClose, onAdd }: FoodAnalysisModalP
                 body: formData,
             });
             const data = await response.json();
+            if (!response.ok) throw new Error(data.error || "Failed to connect to server");
             if (data.error) throw new Error(data.error);
             setResult(data);
-        } catch (error) {
-            console.error("Analysis failed", error);
-            // Handle error (maybe show toast)
+        } catch (err: any) {
+            console.error("Analysis failed", err);
+            setError(err.message || "Something went wrong during analysis.");
         } finally {
             setAnalyzing(false);
         }
@@ -145,6 +148,14 @@ export function FoodAnalysisModal({ isOpen, onClose, onAdd }: FoodAnalysisModalP
                                             <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white backdrop-blur-sm">
                                                 <Loader2 className="w-8 h-8 animate-spin mb-2" />
                                                 <span className="font-medium animate-pulse">Analyzing food...</span>
+                                            </div>
+                                        )}
+                                        {error && (
+                                            <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center text-rose-500 backdrop-blur-sm p-4 text-center">
+                                                <AlertCircle className="w-8 h-8 mb-2" />
+                                                <span className="font-bold">Error</span>
+                                                <span className="text-sm mt-1">{error}</span>
+                                                <Button size="sm" variant="outline" onClick={resetAndClose} className="mt-4 border-rose-500 text-rose-500 hover:bg-rose-500/10">Try Again</Button>
                                             </div>
                                         )}
                                     </div>
