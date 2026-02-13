@@ -95,7 +95,7 @@ export function ShoppingListModal({ isOpen, onClose, initialIngredients }: Shopp
                                     <X className="w-5 h-5 text-muted-foreground" />
                                 </button>
                             </div>
-                            {listData && (
+                            {listData && listData.categories && (
                                 <div className="flex justify-between items-center text-sm">
                                     <span className="text-muted-foreground">{listData.categories.reduce((acc: number, c: any) => acc + c.items.length, 0)} items</span>
                                     <span className="font-bold text-emerald-500 flex items-center bg-emerald-500/10 px-2 py-1 rounded-lg">
@@ -114,7 +114,7 @@ export function ShoppingListModal({ isOpen, onClose, initialIngredients }: Shopp
                                 </div>
                             ) : listData ? (
                                 <div className="space-y-6">
-                                    {listData.categories.map((category: any, idx: number) => (
+                                    {listData.categories?.map((category: any, idx: number) => (
                                         <div key={idx}>
                                             <h3 className="font-medium text-xs uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
                                                 <div className="w-1.5 h-1.5 rounded-full bg-primary/50" />
