@@ -109,8 +109,8 @@ export default function DashboardPage() {
     const stats = profile ? {
         dailyCalories: profile.target_calories || 2000,
         protein: profile.target_protein || 150,
-        dailyBudget: profile.daily_budget || 0
-    } : { dailyCalories: 2000, protein: 150, dailyBudget: 0 };
+        dailyBudget: profile.daily_budget || 50
+    } : { dailyCalories: 2000, protein: 150, dailyBudget: 50 };
 
     // const meals = mealPlan?.meals || []; // Removed, using state 'meals' instead
 
