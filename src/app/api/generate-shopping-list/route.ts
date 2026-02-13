@@ -97,12 +97,4 @@ export async function POST(req: Request) {
             { status: 500 }
         );
     }
-
-} catch (error) {
-    console.error("Shopping List Error:", error);
-    return NextResponse.json(
-        { error: "Failed to generate shopping list" },
-        { status: 500 }
-    );
-}
 }
