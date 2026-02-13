@@ -9,22 +9,19 @@ const genAI = process.env.GEMINI_API_KEY
 export async function POST(req: Request) {
     try {
         if (!genAI) {
-            // Mock response if no key (for testing/fallback)
-            return NextResponse.json({
-                categories: [
-                    {
-                        name: "Produce",
-                        items: [
-                            { name: "Bananas", amount: "1 bunch", price: 1.50 },
-                            { name: "Spinach", amount: "1 bag", price: 2.00 }
-                        ]
-                    }
-                ],
-                totalEstimatedPrice: 3.50
-            });
+            throw new Error("Gemini API Key not configured");
         }
 
         const { ingredients } = await req.json();
+
+        // 1. Basic Validation
+        if (!ingredients || !Array.isArray(ingredients) || ingredients.length === 0) {
+            // Fallback if no ingredients provided
+            return NextResponse.json({
+                categories: [],
+                totalEstimatedPrice: 0
+            });
+        }
 
         const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-lite" });
 
@@ -62,9 +59,50 @@ export async function POST(req: Request) {
 
     } catch (error) {
         console.error("Shopping List Error:", error);
+
+        // FALLBACK FOR QUOTA LIMITS
+        if (String(error).includes("429") || String(error).includes("Quota")) {
+            console.warn("Shopping List Quota Exceeded. Returning Mock Data.");
+            return NextResponse.json({
+                categories: [
+                    {
+                        name: "Produce (Mock Data)",
+                        items: [
+                            { name: "Bananas", amount: "1 bunch", price: 1.50 },
+                            { name: "Spinach", amount: "1 bag", price: 2.00 },
+                            { name: "Tomatoes", amount: "3 medium", price: 1.20 }
+                        ]
+                    },
+                    {
+                        name: "Dairy & Eggs",
+                        items: [
+                            { name: "Eggs", amount: "1 dozen", price: 3.50 },
+                            { name: "Greek Yogurt", amount: "1 tub", price: 4.50 }
+                        ]
+                    },
+                    {
+                        name: "Pantry",
+                        items: [
+                            { name: "Oats", amount: "1 container", price: 2.50 },
+                            { name: "Rice", amount: "1 bag", price: 1.80 }
+                        ]
+                    }
+                ],
+                totalEstimatedPrice: 17.00
+            });
+        }
+
         return NextResponse.json(
             { error: "Failed to generate shopping list" },
             { status: 500 }
         );
     }
+
+} catch (error) {
+    console.error("Shopping List Error:", error);
+    return NextResponse.json(
+        { error: "Failed to generate shopping list" },
+        { status: 500 }
+    );
+}
 }

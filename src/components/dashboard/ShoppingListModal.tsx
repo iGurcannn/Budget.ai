@@ -153,17 +153,25 @@ export function ShoppingListModal({ isOpen, onClose, initialIngredients }: Shopp
                                             </div>
                                         </div>
                                     ))}
-
-                                    <Button onClick={handleShare} className="w-full h-12 bg-secondary text-secondary-foreground hover:bg-secondary/80 gap-2 mt-4">
-                                        <Share2 className="w-4 h-4" /> Share / Copy List
-                                    </Button>
                                 </div>
                             ) : (
-                                <div className="text-center py-10 text-muted-foreground">
-                                    Failed to load list.
+                                <div className="text-center py-10 text-muted-foreground flex flex-col items-center gap-4">
+                                    <p>Could not generate list.</p>
+                                    <Button onClick={generateList} variant="outline" size="sm">
+                                        Try Again
+                                    </Button>
                                 </div>
                             )}
                         </div>
+
+                        {/* Footer with Share Button */}
+                        {listData && (
+                            <div className="p-6 border-t border-border/50 bg-card/95 backdrop-blur z-10 sticky bottom-0">
+                                <Button onClick={handleShare} className="w-full h-12 bg-emerald-600 hover:bg-emerald-700 text-white gap-2 font-medium text-lg shadow-lg shadow-emerald-500/20">
+                                    <Share2 className="w-5 h-5" /> Share / Copy List
+                                </Button>
+                            </div>
+                        )}
                     </motion.div>
                 </>
             )}
