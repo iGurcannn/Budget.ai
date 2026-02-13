@@ -2,11 +2,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Activity, Apple, Dumbbell, TrendingUp, Plus, AlertCircle, Trash2 } from "lucide-react";
+import { Activity, Apple, Dumbbell, TrendingUp, Plus, AlertCircle, Trash2, Camera } from "lucide-react";
 import Link from "next/link";
 import { Card as UICard, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ExtraItemModal } from "@/components/dashboard/ExtraItemModal";
+import { FoodAnalysisModal } from "@/components/dashboard/FoodAnalysisModal";
 import { motion } from "framer-motion";
 import { supabase } from "@/lib/supabase";
 import { getProfile, getLatestMealPlan, UserProfile } from "@/lib/services/profile";
@@ -21,6 +22,7 @@ export default function DashboardPage() {
     const [dailyLogs, setDailyLogs] = useState<DailyLog[]>([]);
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isCameraOpen, setIsCameraOpen] = useState(false);
 
     const today = new Date().toISOString().split('T')[0];
 
@@ -126,6 +128,9 @@ export default function DashboardPage() {
                     <p className="text-muted-foreground text-lg">Your financial & fitness dashboard.</p>
                 </div>
                 <div className="flex items-center gap-4">
+                    <Button onClick={() => setIsCameraOpen(true)} variant="outline" className="hidden md:flex bg-secondary/10 hover:bg-secondary/20 border-primary/20 text-primary gap-2">
+                        <Camera className="w-4 h-4" /> AI Camera
+                    </Button>
                     <Button onClick={() => setIsModalOpen(true)} className="bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg hover:shadow-pink-500/25 transition-all">
                         <Plus className="w-4 h-4 mr-2" /> Add Treat
                     </Button>
@@ -284,6 +289,12 @@ export default function DashboardPage() {
             <ExtraItemModal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
+                onAdd={handleAddExtra}
+            />
+
+            <FoodAnalysisModal
+                isOpen={isCameraOpen}
+                onClose={() => setIsCameraOpen(false)}
                 onAdd={handleAddExtra}
             />
         </div>
