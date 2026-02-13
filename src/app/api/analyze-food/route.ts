@@ -73,7 +73,7 @@ export async function POST(req: Request) {
     } catch (error) {
         console.error("Food Analysis Error:", error);
         return NextResponse.json(
-            { error: "Failed to analyze food" },
+            { error: `Analysis Error: ${error instanceof Error ? error.message : String(error)}` },
             { status: 500 }
         );
     }
