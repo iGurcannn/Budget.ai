@@ -11,11 +11,13 @@ import { motion } from "framer-motion";
 import { supabase } from "@/lib/supabase";
 import { getProfile, getLatestMealPlan, UserProfile } from "@/lib/services/profile";
 import { getDailyLogs, addDailyLog, deleteDailyLog, DailyLog } from "@/lib/services/logs";
+import { DraggableMealList } from "@/components/dashboard/DraggableMealList";
 
 export default function DashboardPage() {
     const [user, setUser] = useState<any>(null);
     const [profile, setProfile] = useState<UserProfile | null>(null);
     const [mealPlan, setMealPlan] = useState<any>(null);
+    const [meals, setMeals] = useState<any[]>([]); // Local state for draggable meals
     const [dailyLogs, setDailyLogs] = useState<DailyLog[]>([]);
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -40,6 +42,15 @@ export default function DashboardPage() {
 
                 setProfile(profileData);
                 setMealPlan(planData);
+
+                // Initialize meals with IDs for drag and drop
+                if (planData?.meals) {
+                    setMeals(planData.meals.map((m: any, i: number) => ({
+                        ...m,
+                        id: m.id || `meal-${i}-${Date.now()}`
+                    })));
+                }
+
                 setDailyLogs(logsData || []);
 
                 // Check Subscription
@@ -96,7 +107,7 @@ export default function DashboardPage() {
         dailyBudget: profile.daily_budget || 0
     } : { dailyCalories: 2000, protein: 150, dailyBudget: 0 };
 
-    const meals = mealPlan?.meals || [];
+    // const meals = mealPlan?.meals || []; // Removed, using state 'meals' instead
 
     // Calculate Totals
     const plannedCalories = mealPlan?.total_calories || stats.dailyCalories;
@@ -190,26 +201,7 @@ export default function DashboardPage() {
                             </h2>
 
                             {meals.length > 0 ? (
-                                <div className="space-y-4">
-                                    {meals.map((meal: any, index: number) => (
-                                        <div key={index} className="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-xl bg-secondary/5 border border-secondary/10 hover:bg-secondary/10 transition-colors">
-                                            <div className="flex items-center gap-4">
-                                                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
-                                                    {index + 1}
-                                                </div>
-                                                <div>
-                                                    <h3 className="font-bold text-lg">{meal.name}</h3>
-                                                    <p className="text-muted-foreground">{meal.food}</p>
-                                                </div>
-                                            </div>
-                                            <div className="mt-4 md:mt-0 flex gap-4 text-sm font-medium">
-                                                <span className="text-primary">{meal.protein}g Protein</span>
-                                                <span className="text-muted-foreground">{meal.calories} kcal</span>
-                                                <span className="text-emerald-600 font-bold">${meal.cost}</span>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
+                                <DraggableMealList meals={meals} onReorder={setMeals} />
                             ) : (
                                 <div className="min-h-[200px] flex flex-col items-center justify-center text-center space-y-4">
                                     <p className="text-muted-foreground">No plan generated yet.</p>
