@@ -1,0 +1,105 @@
+# 🚀 PROJECT: BUDGETFIT AI - MASTER SPECIFICATION & EXECUTION PLAN
+
+## 1. MISSION & IDENTITY
+**Objective:** A high-performance B2C SaaS that optimizes fitness results (weight loss/muscle gain) based on a strict monthly grocery budget.
+**Philosophy:** Efficiency over complexity. Every calorie has a cost; every cent must contribute to a macro-goal.
+**User Profile:** Technically novice, budget-conscious, goal-oriented.
+
+---
+
+## 2. TECHNICAL ARCHITECTURE (STRICT)
+*Antigravity: You must follow this stack without exception.*
+
+- **Frontend:** Next.js 14+ (App Router), Tailwind CSS, Shadcn UI, Lucide Icons.
+- **Backend:** Supabase (PostgreSQL, Auth, Edge Functions).
+- **AI Integration:** OpenAI GPT-4o for Meal/Workout Generation.
+- **External Data:** Apify (Muscle Wiki, Supermarket Scrapers).
+- **Payments:** Stripe (Subscription + Usage-based).
+- **Deployment:** Vercel.
+
+---
+
+## 3. DATABASE SCHEMA (SUPABASE SQL)
+*Antigravity: Execute this structure.*
+
+### Tables:
+1. **Profiles:** - `id (uuid)`, `email (text)`, `full_name (text)`, `onboarding_completed (bool)`
+   - `height (float)`, `weight (float)`, `target_weight (float)`, `activity_level (enum)`, `daily_budget (float)`
+2. **Food_Database:** - `id`, `item_name`, `protein_per_100g`, `calories_per_100g`, `avg_price_unit`, `source_url (Apify reference)`
+3. **User_Plans:**
+   - `id`, `user_id`, `daily_calories_target`, `protein_target`, `weekly_grocery_list (jsonb)`
+4. **Subscriptions:**
+   - `id`, `user_id`, `stripe_customer_id`, `status (active/past_due/trialing)`, `plan_tier (free/premium)`
+
+---
+
+## 4. CORE ENGINE LOGIC (THE "ANTIGRAVITY" DECISION BRAIN)
+
+### A. The TDEE Optimizer
+Calculate the user's Total Daily Energy Expenditure using the Mifflin-St Jeor Equation:
+$$P = 10m + 6.25h - 5a + s$$
+*(m: mass in kg, h: height in cm, a: age in years, s: +5 for men, -161 for women)*
+
+### B. The Budget-Macro Algorithm
+1. Identify **High-Protein / Low-Cost** anchors (Eggs, Lentils, Frozen Chicken, Oats).
+2. Cross-reference with **Apify Scraped Prices**.
+3. **Linear Optimization:** Generate a meal plan where:
+   - `Total Cost <= (Monthly Budget / 30)`
+   - `Protein >= Target`
+   - `Calories = Target ± 5%`
+
+---
+
+## 5. FEATURE MODULES (STEP-BY-STEP)
+
+### Phase 1: Interactive Onboarding (Zero-Knowledge Path)
+- Simple conversational UI: "Kaç kilosun?", "Aylık mutfak bütçen ne kadar?"
+- No technical terms. Use visual cards for activity levels (Sedentary, Active, Athlete).
+
+### Phase 2: AI Meal & Workout Generator
+- **Inputs:** Current Fridge + Budget + Goal.
+- **Output:** A 7-day meal plan with recipes and a "Smart Grocery List" sorted by supermarket aisle.
+- **Workout:** 3-day split based on Muscle Wiki data (No-equipment or Gym options).
+
+### Phase 3: The "Savings Dashboard"
+- Visualize success not just in kilos, but in money.
+- Chart: "Budget Spent vs. Budget Saved".
+- Achievement: "You reached your protein goal spending 20% less this week."
+
+---
+
+## 6. EXTERNAL INTEGRATIONS & API FLOW
+
+### Apify Integration:
+- **Actor 1 (Muscle Wiki):** Trigger once a week to update exercise library.
+- **Actor 2 (Grocery Scraper):** Scrape local supermarket prices (e.g., Walmart, Migros, Carrefour) based on user's city.
+- **Workflow:** Apify JSON -> Supabase `Food_Database` -> AI Meal Planner.
+
+### Stripe Monetization Flow:
+- **Free Tier:** 1-day plan, manual price input.
+- **Premium Tier:** AI personalization, Apify price automation, Savings tracker, PDF exports.
+- **Trial:** 7-day free trial (Requires card upfront to increase LTV).
+
+---
+
+## 7. UI/UX DESIGN SYSTEM (THE BREEZE UI)
+- **Primary Color:** `#059669` (Emerald Green) - Represents health and money.
+- **Typography:** Inter or Geist (Clean, modern sans-serif).
+- **Interface Style:** - Glassmorphism for dashboard cards.
+  - "Quick Actions" floating button for logging meals.
+  - Large, readable progress bars for macros.
+
+---
+
+## 8. ANTIGRAVITY EXECUTION COMMANDS (DIRECTIVE)
+1. **Step 1:** Setup the Next.js environment and Supabase connection.
+2. **Step 2:** Create the `profiles` table and the onboarding flow.
+3. **Step 3:** Implement the TDEE calculation logic in a Supabase Edge Function.
+4. **Step 4:** Build the AI prompt system that connects OpenAI with the `Food_Database`.
+5. **Step 5:** Integrate Stripe Checkout for the premium upgrade.
+
+---
+
+## 9. LEGAL & COMPLIANCE
+- Include a "Medical Disclaimer" footer: "Not medical advice. Consult a doctor before starting a diet."
+- GDPR-compliant data handling for health metrics.
