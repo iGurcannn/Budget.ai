@@ -9,20 +9,27 @@ import { Input } from "@/components/ui/input";
 interface ExtraItemModalProps {
     isOpen: boolean;
     onClose: () => void;
-    onAdd: (item: { name: string; calories: number; type: string }) => void;
+    onAdd: (item: { name: string; calories: number; type: string; price?: number }) => void;
 }
 
 export function ExtraItemModal({ isOpen, onClose, onAdd }: ExtraItemModalProps) {
     const [name, setName] = useState("");
     const [calories, setCalories] = useState("");
+    const [price, setPrice] = useState("");
     const [type, setType] = useState("Sweet");
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (!name || !calories) return;
-        onAdd({ name, calories: parseInt(calories), type });
+        onAdd({
+            name,
+            calories: parseInt(calories),
+            type,
+            price: price ? parseFloat(price) : 0
+        });
         setName("");
         setCalories("");
+        setPrice("");
         onClose();
     };
 
@@ -74,15 +81,27 @@ export function ExtraItemModal({ isOpen, onClose, onAdd }: ExtraItemModalProps) 
                                     />
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="text-sm font-medium text-muted-foreground">Calories (kcal)</label>
-                                    <Input
-                                        type="number"
-                                        placeholder="e.g. 350"
-                                        value={calories}
-                                        onChange={(e) => setCalories(e.target.value)}
-                                        className="bg-secondary/10 border-transparent focus:border-primary text-lg"
-                                    />
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div className="space-y-2">
+                                        <label className="text-sm font-medium text-muted-foreground">Calories (kcal)</label>
+                                        <Input
+                                            type="number"
+                                            placeholder="e.g. 350"
+                                            value={calories}
+                                            onChange={(e) => setCalories(e.target.value)}
+                                            className="bg-secondary/10 border-transparent focus:border-primary text-lg"
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-sm font-medium text-muted-foreground">Price ($)</label>
+                                        <Input
+                                            type="number"
+                                            placeholder="e.g. 5.99"
+                                            value={price}
+                                            onChange={(e) => setPrice(e.target.value)}
+                                            className="bg-secondary/10 border-transparent focus:border-emerald-500 text-lg"
+                                        />
+                                    </div>
                                 </div>
 
                                 <div className="space-y-2">
@@ -94,8 +113,8 @@ export function ExtraItemModal({ isOpen, onClose, onAdd }: ExtraItemModalProps) 
                                                 type="button"
                                                 onClick={() => setType(t.name)}
                                                 className={`flex flex-col items-center gap-2 p-3 rounded-xl border transition-all ${type === t.name
-                                                        ? "bg-primary/10 border-primary text-primary shadow-sm"
-                                                        : "bg-secondary/5 border-transparent hover:bg-secondary/10 text-muted-foreground"
+                                                    ? "bg-primary/10 border-primary text-primary shadow-sm"
+                                                    : "bg-secondary/5 border-transparent hover:bg-secondary/10 text-muted-foreground"
                                                     }`}
                                             >
                                                 {t.icon}
