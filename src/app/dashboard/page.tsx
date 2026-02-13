@@ -131,43 +131,60 @@ export default function DashboardPage() {
 
     return (
         <div className="min-h-screen bg-background text-foreground p-6 md:p-12">
-            {/* Header ... */}
+            <header className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h1 className="text-4xl font-bold text-primary tracking-tight">BudgetFit AI</h1>
+                    <p className="text-muted-foreground text-lg">Your financial & fitness dashboard.</p>
+                </div>
+                <div className="flex items-center gap-4">
+                    <Button onClick={() => setIsCameraOpen(true)} variant="outline" className="flex bg-secondary/10 hover:bg-secondary/20 border-primary/20 text-primary gap-2">
+                        <Camera className="w-4 h-4" /> AI Camera
+                    </Button>
+                    <Button onClick={() => setIsShoppingListOpen(true)} variant="outline" className="bg-secondary/10 hover:bg-secondary/20 border-emerald-500/20 text-emerald-500 gap-2">
+                        🛒 List
+                    </Button>
+                    <Button onClick={() => setIsModalOpen(true)} className="bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg hover:shadow-pink-500/25 transition-all">
+                        <Plus className="w-4 h-4 mr-2" /> Add Treat
+                    </Button>
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-primary-foreground font-bold shadow-lg">
+                        U
+                    </div>
+                </div>
+            </header>
 
             <main className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                {/* Stats Cards ... */}
-                <StatCard
-                    title="Calories"
-                    value={totalConsumed}
-                    unit="kcal"
-                    icon={<Activity size={24} />}
-                    trendColor={isOverLimit ? "text-rose-500" : "text-primary"}
-                    description={isOverLimit ? `Over by ${excessAmount} kcal` : `Goal: ${calorieLimit} kcal`}
-                    variant={isOverLimit ? "danger" : "default"}
-                />
-                <StatCard
-                    title="Protein"
-                    value={mealPlan?.total_protein || 0}
-                    unit="g"
-                    icon={<Dumbbell size={24} />}
-                    description={`Goal: ${stats.protein}g`}
-                />
-                <StatCard
-                    title="Budget"
-                    value={`$${totalSpent.toFixed(2)}`}
-                    unit=""
-                    icon={<TrendingUp size={24} />}
-                    description={`Daily: $${stats.dailyBudget.toFixed(2)}`}
-                />
-                <UICard className="border-border/50 shadow-sm hover:shadow-md transition-shadow flex items-center justify-center p-6">
-                    <div className="flex flex-col sm:flex-row gap-4 w-full">
-                        <Button onClick={() => setIsModalOpen(true)} className="flex-1 py-6 text-lg">
-                            <Plus className="mr-2" /> Add Extra
-                        </Button>
-                        <Button onClick={() => setIsCameraOpen(true)} className="flex-1 py-6 text-lg">
-                            <Camera className="mr-2" /> Scan Food
-                        </Button>
-                    </div>
-                </UICard>
+                {/* Stats Cards */}
+                <div className="md:col-span-2 lg:col-span-4 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                    <StatCard
+                        title="Calories (Planned + Extra)"
+                        value={totalConsumed}
+                        unit="kcal"
+                        limit={calorieLimit}
+                        icon={<Activity className="w-6 h-6" />}
+                        description={isOverLimit ? `+${excessAmount} kcal over limit!` : `${calorieLimit - totalConsumed} kcal remaining`}
+                        variant={isOverLimit ? "danger" : "default"}
+                    />
+                    <StatCard
+                        title="Protein"
+                        value={mealPlan?.total_protein || stats.protein}
+                        unit="g"
+                        icon={<Dumbbell className="w-6 h-6" />}
+                        trendColor="text-emerald-500"
+                    />
+                    <StatCard
+                        title="Extra Calories"
+                        value={extraCalories}
+                        unit="kcal"
+                        icon={<AlertCircle className="w-6 h-6" />}
+                        trendColor={extraCalories > 0 ? "text-rose-500" : "text-muted-foreground"}
+                    />
+                    <StatCard
+                        title="Budget Limit"
+                        value={stats.dailyBudget || 0}
+                        unit="$"
+                        icon={<Apple className="w-6 h-6" />}
+                    />
+                </div>
 
                 {/* Main Content Area - Meal Plan */}
                 <div className="md:col-span-2 lg:col-span-3 space-y-6">
