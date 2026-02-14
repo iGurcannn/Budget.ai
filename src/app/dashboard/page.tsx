@@ -15,6 +15,7 @@ import { getProfile, getLatestMealPlan, UserProfile } from "@/lib/services/profi
 import { getDailyLogs, addDailyLog, deleteDailyLog, DailyLog } from "@/lib/services/logs";
 import { DraggableMealList } from "@/components/dashboard/DraggableMealList";
 import { BudgetChart } from "@/components/dashboard/BudgetChart";
+import { UserMenu } from "@/components/dashboard/UserMenu";
 
 export default function DashboardPage() {
     const [user, setUser] = useState<any>(null);
@@ -146,9 +147,7 @@ export default function DashboardPage() {
                     <Button onClick={() => setIsModalOpen(true)} className="bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg hover:shadow-pink-500/25 transition-all">
                         <Plus className="w-4 h-4 mr-2" /> Add Treat
                     </Button>
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-primary-foreground font-bold shadow-lg">
-                        U
-                    </div>
+                    <UserMenu user={user} profile={profile} />
                 </div>
             </header>
 
