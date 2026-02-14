@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { LogOut, User, CreditCard, ChevronDown, Settings } from "lucide-react";
+import { LogOut, User, CreditCard, ChevronDown, Settings, Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 import { UserProfile } from "@/lib/services/profile";
+import { useTheme } from "next-themes";
 
 interface UserMenuProps {
     user: any;
@@ -17,6 +18,7 @@ export function UserMenu({ user, profile }: UserMenuProps) {
     const [isOpen, setIsOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const router = useRouter();
+    const { theme, setTheme } = useTheme();
 
     const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -79,6 +81,14 @@ export function UserMenu({ user, profile }: UserMenuProps) {
                                 <CreditCard size={16} />
                                 <span>Subscription</span>
                             </Link>
+
+                            <button
+                                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                                className="w-full flex items-center gap-2 px-3 py-2 text-sm text-foreground/80 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors text-left"
+                            >
+                                {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+                                <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
+                            </button>
 
                             <div className="h-px bg-border my-1" />
 
