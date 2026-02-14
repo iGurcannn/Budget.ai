@@ -51,6 +51,12 @@ export function ShoppingListModal({ isOpen, onClose, initialIngredients }: Shopp
         setCheckedItems(newSet);
     };
 
+    const selectedTotal = listData?.categories?.reduce((acc: number, cat: any) => {
+        return acc + cat.items.reduce((catAcc: number, item: any) => {
+            return catAcc + (checkedItems.has(item.name) ? (item.price || 0) : 0);
+        }, 0);
+    }, 0) || 0;
+
     const handleShare = () => {
         if (!listData) return;
         const text = listData.categories.map((cat: any) =>
@@ -100,7 +106,7 @@ export function ShoppingListModal({ isOpen, onClose, initialIngredients }: Shopp
                                     <span className="text-muted-foreground">{listData.categories.reduce((acc: number, c: any) => acc + c.items.length, 0)} items</span>
                                     <span className="font-bold text-emerald-500 flex items-center bg-emerald-500/10 px-2 py-1 rounded-lg">
                                         <DollarSign className="w-3.5 h-3.5 mr-0.5" />
-                                        Est. Total: ${listData.totalEstimatedPrice?.toFixed(2)}
+                                        Cart Total: ${selectedTotal.toFixed(2)}
                                     </span>
                                 </div>
                             )}
