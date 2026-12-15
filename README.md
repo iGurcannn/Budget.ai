@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+BudgetFit AI
 
-## Getting Started
+Budget-aware meal planning for fitness goals. BudgetFit AI builds a high-protein daily meal plan and grocery list that fits your food budget, using your body stats and an AI meal planner.
 
-First, run the development server:
+Features
+Onboarding flow: collects weight, height, age, gender, activity level and food budget
+Macro engine: calculates daily calories with the Mifflin-St Jeor equation, then sets protein, fat and carb targets
+AI meal plan generator: creates a daily meal plan within the user's budget and macro targets (Google Gemini)
+Food photo analysis: upload a photo of a meal to get estimated calories and macros (Gemini Vision)
+Smart shopping list: generates a grocery list from the plan and shows a live total of the selected items
+Dashboard: drag-and-drop meal list, budget chart, macro progress and extra-item logging
+Grocery price data: fetches staple item prices with Apify scrapers
+Auth and storage: user accounts and data with Supabase (PostgreSQL)
+Dark mode and PWA support (installable on mobile)
+Tech Stack
+Layer	Technology
+Frontend	Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion
+Backend	Next.js API Routes
+Database & Auth	Supabase (PostgreSQL)
+AI	Google Gemini API
+Data	Apify
+Project Structure
+src/
+├── app/
+│   ├── api/
+│   │   ├── analyze-food/           # Food photo → calories & macros
+│   │   ├── generate-plan/          # AI meal plan generation
+│   │   └── generate-shopping-list/ # Grocery list from the plan
+│   ├── auth/                       # Sign in / sign up
+│   ├── onboarding/                 # User profile setup
+│   ├── dashboard/                  # Main app screen
+│   └── pricing/
+├── components/dashboard/           # Chart, meal list, modals
+└── lib/
+    ├── engine.ts                   # TDEE & macro calculation
+    └── services/                   # Supabase, Apify, logs
+db_schema.sql                       # Database tables
+Getting Started
+bash
+git clone https://github.com/iGurcannn/Budget.ai.git
+cd Budget.ai
+npm install
 
-```bash
+Create a .env.local file in the project root:
+
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+GEMINI_API_KEY=your_gemini_api_key
+APIFY_API_TOKEN=your_apify_token
+
+Run db_schema.sql in the Supabase SQL editor, then start the dev server:
+
+bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Author
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+İbrahim Gürcan · Software Engineering student · GitHub
